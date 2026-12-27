@@ -1,0 +1,265 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ========================================== -->
+  <!-- COLORES GENERALES                          -->
+  <!-- ========================================== -->
+
+  <SolidColorBrush x:Key="ColorConnected"
+                   Color="#047857"/>
+
+  <SolidColorBrush x:Key="ColorDisconnected"
+                   Color="#64748B"/>
+
+  <SolidColorBrush x:Key="ColorProtected"
+                   Color="#1D4ED8"/>
+
+  <SolidColorBrush x:Key="ColorHub"
+                   Color="#6D28D9"/>
+
+  <SolidColorBrush x:Key="ColorInactive"
+                   Color="#92400E"/>
+
+  <SolidColorBrush x:Key="ColorReview"
+                   Color="#C2410C"/>
+
+  <SolidColorBrush x:Key="ColorObsolete"
+                   Color="#B91C1C"/>
+
+  <!-- ========================================== -->
+  <!-- ESTADO DE CONEXIÓN                         -->
+  <!-- ========================================== -->
+
+  <Style x:Key="UsbConnectionBadge"
+         TargetType="Border">
+
+    <Setter Property="CornerRadius"
+            Value="12"/>
+
+    <Setter Property="Padding"
+            Value="10,4"/>
+
+    <Setter Property="HorizontalAlignment"
+            Value="Left"/>
+
+    <Setter Property="VerticalAlignment"
+            Value="Center"/>
+
+    <Setter Property="Background"
+            Value="#F1F5F9"/>
+
+    <Style.Triggers>
+
+      <DataTrigger Binding="{Binding IsPresent}"
+                   Value="True">
+
+        <Setter Property="Background"
+                Value="#D1FAE5"/>
+
+      </DataTrigger>
+
+    </Style.Triggers>
+
+  </Style>
+
+  <Style x:Key="UsbConnectionText"
+         TargetType="TextBlock">
+
+    <Setter Property="Foreground"
+            Value="#64748B"/>
+
+    <Setter Property="FontWeight"
+            Value="SemiBold"/>
+
+    <Style.Triggers>
+
+      <DataTrigger Binding="{Binding IsPresent}"
+                   Value="True">
+
+        <Setter Property="Foreground"
+                Value="#047857"/>
+
+      </DataTrigger>
+
+    </Style.Triggers>
+
+  </Style>
+
+  <!-- ========================================== -->
+  <!-- ESTADO DE MANTENIMIENTO                    -->
+  <!-- ========================================== -->
+
+  <Style x:Key="UsbMaintenanceBadge"
+         TargetType="Border">
+
+    <Setter Property="CornerRadius"
+            Value="12"/>
+
+    <Setter Property="Padding"
+            Value="10,4"/>
+
+    <Setter Property="HorizontalAlignment"
+            Value="Left"/>
+
+    <Setter Property="VerticalAlignment"
+            Value="Center"/>
+
+    <Setter Property="Background"
+            Value="#F1F5F9"/>
+
+    <Style.Triggers>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="En uso">
+        <Setter Property="Background"
+                Value="#D1FAE5"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Protegido">
+        <Setter Property="Background"
+                Value="#DBEAFE"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Infraestructura USB">
+        <Setter Property="Background"
+                Value="#EDE9FE"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Avisos desactivados">
+        <Setter Property="Background"
+                Value="#F1F5F9"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Sin actividad reciente">
+        <Setter Property="Background"
+                Value="#F1F5F9"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Inactivo">
+        <Setter Property="Background"
+                Value="#FEF3C7"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Revisar">
+        <Setter Property="Background"
+                Value="#FFEDD5"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Posiblemente obsoleto">
+        <Setter Property="Background"
+                Value="#FEE2E2"/>
+      </DataTrigger>
+
+    </Style.Triggers>
+
+  </Style>
+
+  <Style x:Key="UsbMaintenanceText"
+         TargetType="TextBlock">
+
+    <Setter Property="Foreground"
+            Value="#64748B"/>
+
+    <Setter Property="FontWeight"
+            Value="SemiBold"/>
+
+    <Setter Property="FontSize"
+            Value="12"/>
+
+    <Style.Triggers>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="En uso">
+        <Setter Property="Foreground"
+                Value="#047857"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Protegido">
+        <Setter Property="Foreground"
+                Value="#1D4ED8"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Infraestructura USB">
+        <Setter Property="Foreground"
+                Value="#6D28D9"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Inactivo">
+        <Setter Property="Foreground"
+                Value="#92400E"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Revisar">
+        <Setter Property="Foreground"
+                Value="#C2410C"/>
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Posiblemente obsoleto">
+        <Setter Property="Foreground"
+                Value="#B91C1C"/>
+      </DataTrigger>
+
+    </Style.Triggers>
+
+  </Style>
+
+  <!-- ========================================== -->
+  <!-- PANEL DE RECOMENDACIONES                   -->
+  <!-- ========================================== -->
+
+  <Style x:Key="UsbRecommendationBorder"
+         TargetType="Border">
+
+    <Setter Property="CornerRadius"
+            Value="6"/>
+
+    <Setter Property="Padding"
+            Value="10"/>
+
+    <Setter Property="Background"
+            Value="#EFF6FF"/>
+
+    <Style.Triggers>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Protegido">
+
+        <Setter Property="Background"
+                Value="#DBEAFE"/>
+
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Revisar">
+
+        <Setter Property="Background"
+                Value="#FFEDD5"/>
+
+      </DataTrigger>
+
+      <DataTrigger Binding="{Binding MaintenanceStatus}"
+                   Value="Posiblemente obsoleto">
+
+        <Setter Property="Background"
+                Value="#FEE2E2"/>
+
+      </DataTrigger>
+
+    </Style.Triggers>
+
+  </Style>
+
+</ResourceDictionary>

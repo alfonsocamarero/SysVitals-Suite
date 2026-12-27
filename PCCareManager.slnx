@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PCCare.Data/PCCare.Data.csproj" Id="6395fc69-cf31-4ec4-a9ed-8afbce3413f9" />
+  <Project Path="PCCare.Hardware/PCCare.Hardware.csproj" Id="fcd1788d-1b2e-4377-8963-e97f2907ae5b" />
+  <Project Path="PCCare.UI/PCCare.UI.csproj" />
+</Solution>

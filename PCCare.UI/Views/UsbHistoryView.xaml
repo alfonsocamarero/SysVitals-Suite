@@ -1,0 +1,370 @@
+﻿<UserControl x:Class="PCCare.UI.Views.UsbHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F3F6FA">
+
+    <Grid Margin="28">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="330"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ========================================== -->
+        <!-- CABECERA                                  -->
+        <!-- ========================================== -->
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="Historial USB"
+                           FontSize="29"
+                           FontWeight="Bold"
+                           Foreground="#172033"/>
+
+                <TextBlock Text="Dispositivos USB conocidos por SysVitals Suite"
+                           FontSize="14"
+                           Foreground="#64748B"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button x:Name="BtnRefresh"
+                    Grid.Column="1"
+                    Content="Actualizar"
+                    Click="BtnRefresh_Click"
+                    Padding="18,10"
+                    Background="#2563EB"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"/>
+
+        </Grid>
+
+        <!-- ========================================== -->
+        <!-- FILTROS                                   -->
+        <!-- ========================================== -->
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,16">
+
+            <RadioButton x:Name="FilterAll"
+                         Content="Todos"
+                         IsChecked="True"
+                         Checked="Filter_Checked"
+                         Margin="0,0,20,0"/>
+
+            <RadioButton x:Name="FilterPresent"
+                         Content="Conectados"
+                         Checked="Filter_Checked"
+                         Margin="0,0,20,0"/>
+
+            <RadioButton x:Name="FilterMissing"
+                         Content="Ausentes"
+                         Checked="Filter_Checked"
+                         Margin="0,0,20,0"/>
+
+            <RadioButton x:Name="FilterReview"
+                         Content="Requieren revisión"
+                         Checked="Filter_Checked"/>
+
+        </StackPanel>
+
+        <!-- ========================================== -->
+        <!-- LISTA DE DISPOSITIVOS                     -->
+        <!-- ========================================== -->
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="12"
+                BorderBrush="#DFE5EC"
+                BorderThickness="1">
+
+            <DataGrid x:Name="GridUsbDevices"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="None"
+                      RowHeight="42"
+                      ColumnHeaderHeight="38"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F8FAFC"
+                      BorderThickness="0"
+                      SelectionChanged="GridUsbDevices_SelectionChanged">
+
+                <DataGrid.Columns>
+
+                    <!-- DISPOSITIVO -->
+
+                    <DataGridTextColumn Header="Dispositivo"
+                                        Binding="{Binding DeviceName}"
+                                        Width="*"/>
+
+                    <!-- VID / PID -->
+
+                    <DataGridTextColumn Header="VID:PID"
+                                        Binding="{Binding VendorProductId}"
+                                        Width="110"/>
+
+                    <!-- ESTADO DE CONEXIÓN -->
+
+                    <DataGridTemplateColumn Header="Estado"
+                                            Width="135">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Border Style="{StaticResource UsbConnectionBadge}">
+
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <TextBlock Text="●"
+                                                   Margin="0,0,6,0"
+                                                   Style="{StaticResource UsbConnectionText}"/>
+
+                                        <TextBlock Text="{Binding StatusText}"
+                                                   Style="{StaticResource UsbConnectionText}"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <!-- ÚLTIMA DETECCIÓN -->
+
+                    <DataGridTextColumn Header="Última detección"
+                                        Binding="{Binding LastSeenLocal, StringFormat={}{0:dd/MM/yyyy HH:mm}}"
+                                        Width="160"/>
+
+                    <!-- DÍAS SIN DETECTAR -->
+
+                    <DataGridTextColumn Header="Días"
+                                        Binding="{Binding DaysSinceLastSeen}"
+                                        Width="65"/>
+
+                    <!-- ESTADO DE MANTENIMIENTO -->
+
+                    <DataGridTemplateColumn Header="Mantenimiento"
+                                            Width="195">
+
+                        <DataGridTemplateColumn.CellTemplate>
+
+                            <DataTemplate>
+
+                                <Border Style="{StaticResource UsbMaintenanceBadge}">
+
+                                    <TextBlock Text="{Binding MaintenanceStatus}"
+                                               Style="{StaticResource UsbMaintenanceText}"/>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+        <!-- ========================================== -->
+        <!-- PANEL DE DETALLES                         -->
+        <!-- ========================================== -->
+
+        <Border Grid.Row="3"
+                Background="White"
+                CornerRadius="10"
+                Padding="16"
+                Margin="0,14,0,0"
+                BorderBrush="#DFE5EC"
+                BorderThickness="1">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- TÍTULO -->
+
+                <TextBlock x:Name="TxtDeviceTitle"
+                           Grid.Row="0"
+                           Text="Selecciona un dispositivo USB"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="#172033"
+                           Margin="0,0,0,14"/>
+
+                <!-- PROPIEDADES -->
+
+                <Grid Grid.Row="1">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- COLUMNA IZQUIERDA -->
+
+                    <StackPanel Grid.Column="0">
+
+                        <TextBlock Text="Fabricante"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceManufacturer"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,10"/>
+
+                        <TextBlock Text="VID:PID"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceVidPid"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,10"/>
+
+                        <TextBlock Text="Estado"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceStatus"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,0"/>
+
+                    </StackPanel>
+
+                    <!-- COLUMNA DERECHA -->
+
+                    <StackPanel Grid.Column="1">
+
+                        <TextBlock Text="Primera detección"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceFirstSeen"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,10"/>
+
+                        <TextBlock Text="Última detección"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceLastSeen"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,10"/>
+
+                        <TextBlock Text="Días sin detectar"
+                                   Foreground="#64748B"
+                                   FontSize="12"/>
+
+                        <TextBlock x:Name="TxtDeviceDays"
+                                   FontWeight="SemiBold"
+                                   Margin="0,2,0,0"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- ================================== -->
+                <!-- PREFERENCIAS                       -->
+                <!-- ================================== -->
+
+                <Grid Grid.Row="2"
+                      Margin="0,12,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <CheckBox x:Name="ChkKeepAlways"
+                                  Content="Conservar siempre"
+                                  Margin="0,0,25,0"
+                                  VerticalAlignment="Center"/>
+
+                        <CheckBox x:Name="ChkIgnoreWarnings"
+                                  Content="Ignorar avisos"
+                                  VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                    <Button x:Name="BtnSavePreferences"
+                            Grid.Column="1"
+                            Content="Guardar preferencias"
+                            Click="BtnSavePreferences_Click"
+                            Padding="16,8"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            IsEnabled="False"/>
+
+                </Grid>
+
+                <!-- ================================== -->
+                <!-- RECOMENDACIÓN                      -->
+                <!-- ================================== -->
+
+                <Border Grid.Row="3"
+                        Background="#EFF6FF"
+                        CornerRadius="6"
+                        Padding="10"
+                        Margin="0,10,0,0">
+
+                    <TextBlock x:Name="TxtMaintenanceRecommendation"
+                               Text="Selecciona un dispositivo para consultar su estado."
+                               Foreground="#1D4ED8"
+                               FontSize="12"
+                               TextWrapping="Wrap"/>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ========================================== -->
+        <!-- PIE                                        -->
+        <!-- ========================================== -->
+
+        <TextBlock Grid.Row="4"
+                   x:Name="TxtSummary"
+                   Foreground="#64748B"
+                   FontSize="12"
+                   Margin="0,15,0,0"/>
+
+    </Grid>
+
+</UserControl>

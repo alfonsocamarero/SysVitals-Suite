@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+
+    <AssemblyName>SysVitalsSuite</AssemblyName>
+    <RootNamespace>PCCare.UI</RootNamespace>
+    <Product>SysVitals Suite</Product>
+    <AssemblyTitle>SysVitals Suite</AssemblyTitle>
+    <Version>1.0.0</Version>
+
+    <ApplicationIcon>Assets\Icons\SysVitalsSuite.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="ViewModels\" />
+    <Folder Include="Styles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PCCare.Data\PCCare.Data.csproj" />
+    <ProjectReference Include="..\PCCare.Hardware\PCCare.Hardware.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Resources\ColorScheme.xaml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
+  </ItemGroup>
+
+</Project>
