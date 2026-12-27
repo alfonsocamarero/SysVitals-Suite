@@ -361,3 +361,36 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ============================================================
+# SYSVITALS SUITE
+# ============================================================
+
+# Instaladores y publicaciones generadas
+/Installer/Publish/
+/Installer/Output/
+
+# Certificados de desarrollo
+/Installer/Certificates/
+
+# Claves privadas y certificados exportables
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Bases de datos SQLite locales
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Archivos de configuración privados
+*.secrets.json
+.env
+.env.*
+
+# Archivos temporales
+*.tmp
+*.bak
